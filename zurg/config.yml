@@ -1,0 +1,21 @@
+token: U2STJGAFC6QWAQGQRUUKHJDF7KQ624IBWEVSJP5Z65NKNW5WWWPQ
+
+refresh_interval_minutes: 5
+
+directories:
+  movies:
+    group: 1
+    filters:
+      - regex: '(?i)\.(mkv|mp4|avi|mov|wmv|m4v)$'
+  shows:
+    group: 2
+    filters:
+      - regex: '(?i)(s\d{2}e\d{2}|season|episode)'
+  music:
+    group: 3
+    filters:
+      - regex: '(?i)\.(mp3|flac|aac|m4a|ogg)$'
+  other:
+    group: 4
+    filters:
+      - regex: '.*'
