@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(docker compose *)",
+      "Bash(docker logs *)",
+      "Bash(docker ps*)",
+      "Bash(docker stats*)",
+      "Bash(docker inspect *)",
+      "Bash(cat docker-compose.yml)",
+      "Bash(cat .env)",
+      "Bash(git status)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git push *)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if echo \"$CLAUDE_TOOL_INPUT\" | grep -q 'docker-compose.yml'; then docker compose config > /dev/null 2>&1 && echo 'docker-compose.yml is valid' || echo 'WARNING: docker-compose.yml has errors'; fi"
+          }
+        ]
+      }
+    ]
+  }
+}
